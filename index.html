@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-  <title>Giải Phẫu Tiêu Hóa AR - Thanh Thành</title>
+  <title>Giải Phẫu Tiêu Hóa 3D AR - Thanh Thành</title>
   <style>
     *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
     body{background:#090d16;color:#f8fafc;font-family:-apple-system,sans-serif;margin:0;padding:8px;text-align:center}
-    .brand{max-width:460px;margin:0 auto 6px;padding:7px 10px;background:#1e293b;border:1px solid #334155;border-radius:8px;text-align:left}
+    .brand{max-width:460px;margin:0 auto 6px;padding:7px 10px;background:linear-gradient(135deg,#0f172a,#1e293b);border:1px solid #334155;border-radius:8px;text-align:left}
     .top{display:flex;justify-content:space-between;align-items:center;max-width:460px;margin:0 auto 6px}
-    .box{position:relative;width:100%;max-width:460px;margin:0 auto;aspect-ratio:3/4;background:#000;border:2px solid #38bdf8;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+    .box{position:relative;width:100%;max-width:460px;margin:0 auto;aspect-ratio:3/4;background:#000;border:2px solid #38bdf8;border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center}
     video,canvas{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}
     canvas{pointer-events:none}
     .mir{transform:scaleX(-1)}
@@ -23,10 +23,10 @@
 <body>
   <div class="brand">
     <div style="color:#38bdf8;font-weight:bold;font-size:13px">CÔNG TY TNHH TM THANH THÀNH</div>
-    <div style="color:#94a3b8;font-size:10px">51/15 Cao Thắng, P. Bàn Cờ, TP.HCM • Giải pháp Y tế & Nội soi AR</div>
+    <div style="color:#94a3b8;font-size:10px">51/15 Cao Thắng, P. Bàn Cờ, TP.HCM • Mô phỏng Giải phẫu Y khoa AR</div>
   </div>
   <div class="top">
-    <b style="color:#f8fafc;font-size:13.5px">🫀 MÔ PHỎNG GIẢI PHẪU TIÊU HÓA AR</b>
+    <b style="color:#f8fafc;font-size:13.5px">🫀 GIẢI PHẪU TIÊU HÓA 3D AR</b>
     <button id="bCam" style="background:#f59e0b;border:none;padding:5px 10px;border-radius:12px;font-weight:bold;font-size:11.5px">🔄 Đổi Cam</button>
   </div>
   <div class="box">
@@ -35,18 +35,18 @@
     <video id="v" playsinline webkit-playsinline autoplay muted></video>
     <canvas id="c"></canvas>
   </div>
-  <div class="st" id="st">Hướng camera vào vùng ngực bụng để hiển thị mô hình Thực quản – Dạ dày – Tá tràng.</div>
+  <div class="st" id="st">Hướng camera vào vùng ngực bụng để hiển thị mô hình 3D Thực quản – Gan – Dạ dày – Đại tràng.</div>
   <div class="grd" id="grd"></div>
   <script type="module">
     const CDN = atob("aHR0cHM6Ly9jZG4uanNkZWxpdnIubmV0L25wbS9AbWVkaWFwaXBlL3Rhc2tzLXZpc2lvbkAwLjEwLjE0");
     const BM = atob("aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL21lZGlhcGlwZS1tb2RlbHMv");
     const ZONES = [
-      ["all", "👁 Toàn cảnh Tiêu hóa", "Hiển thị đầy đủ Thực quản, Dạ dày, Hành tá tràng và Đại tràng ngang."],
+      ["all", "👁 Toàn cảnh 3D", "Hiển thị đầy đủ Gan, Thực quản, Dạ dày, Tá tràng và Khung Đại tràng."],
       ["gerd", "🔥 Thực quản & Tâm vị", "Vị trí trào ngược dạ dày - thực quản (GERD), gây nóng rát sau xương ức."],
       ["body", "🩺 Thân vị & Phình vị", "Vùng chứa thức ăn và tiết dịch vị axit; thường gặp viêm sung huyết niêm mạc."],
-      ["antrum", "⚠️ Hang vị & Môn vị", "Vùng thấp của dạ dày; vị trí phổ biến nhất của viêm loét dạ dày và nhiễm khuẩn HP."],
+      ["antrum", "⚠️ Hang vị (Loét/HP)", "Vùng thấp của dạ dày; vị trí phổ biến nhất của viêm loét dạ dày và vi khuẩn HP."],
       ["duodenum", "🎯 Hành tá tràng", "Đoạn đầu ruột non nối tiếp dạ dày; đau thường xuất hiện lúc đói hoặc về đêm."],
-      ["colon", "🌀 Đại tràng ngang", "Nằm vắt ngang vùng bụng giữa; liên quan đến đầy hơi, co thắt đại tràng."]
+      ["colon", "🌀 Khung Đại tràng", "Bao quanh ổ bụng (Đại tràng lên, ngang, xuống); liên quan đầy hơi, co thắt."]
     ];
 
     let facing = "environment", stream = null, focus = "all", pAI = null, prev = {};
@@ -55,90 +55,128 @@
 
     ZONES.forEach(z => {
       const b = document.createElement("button");
-      b.className = z.at(0) === "all" ? "btn sel" : "btn";
-      b.textContent = z.at(1);
-      b.onclick = () => {
-        focus = z.at(0);
-        document.querySelectorAll(".btn").forEach(x => x.classList.remove("sel"));
-        b.classList.add("sel");
-        st.innerHTML = "<b>" + z.at(1) + ":</b> " + z.at(2);
-      };
+      b.className = z.at(0) === "all" ? "btn sel" : "btn"; b.textContent = z.at(1);
+      b.onclick = () => { focus = z.at(0); document.querySelectorAll(".btn").forEach(x => x.classList.remove("sel")); b.classList.add("sel"); st.innerHTML = "<b>" + z.at(1) + ":</b> " + z.at(2); };
       grd.appendChild(b);
     });
 
     const g = (lm, i, w, h) => {
-      const key = "p" + i, rx = (facing === "user" ? (1 - lm.at(i).x) : lm.at(i).x) * w, ry = lm.at(i).y * h;
-      if (!prev[key]) prev[key] = { x: rx, y: ry };
-      else { prev[key].x = 0.35 * rx + 0.65 * prev[key].x; prev[key].y = 0.35 * ry + 0.65 * prev[key].y; }
-      return prev[key];
+      const k = "p" + i, rx = (facing === "user" ? (1 - lm.at(i).x) : lm.at(i).x) * w, ry = lm.at(i).y * h;
+      if (!prev[k]) prev[k] = { x: rx, y: ry };
+      else { prev[k].x = 0.35 * rx + 0.65 * prev[k].x; prev[k].y = 0.35 * ry + 0.65 * prev[k].y; }
+      return prev[k];
     };
 
-    function drawDigestiveSystem(top, bot, ux, sw) {
+    function draw3DDigestive(top, bot, ux, sw) {
       const sp = { x: bot.x - top.x, y: bot.y - top.y };
+      const wave = Math.sin(Date.now() / 350) * 0.012; // Hiệu ứng co bóp nhu động
       const P = (ry, cx) => ({ x: top.x + sp.x * ry + ux.x * sw * cx, y: top.y + sp.y * ry + ux.y * sw * cx });
 
-      // Các mốc giải phẫu tiêu hóa trên khung ngực - thượng vị
-      const esoTop = P(0.02, 0.00);   // Cổ họng / Thực quản trên
-      const cardia = P(0.32, 0.04);   // Tâm vị (lệch nhẹ sang trái bệnh nhân)
-      const fundus = P(0.27, 0.22);   // Phình vị
-      const gCurve = P(0.56, 0.26);   // Bờ cong lớn
-      const antrum = P(0.58, 0.05);   // Hang vị
-      const pylorus = P(0.50, -0.06); // Môn vị
-      const lCurve = P(0.42, 0.02);   // Bờ cong nhỏ
-      const duod = P(0.52, -0.14);    // Hành tá tràng
-      const colL = P(0.68, 0.24);     // Đại tràng góc lách
-      const colR = P(0.70, -0.24);    // Đại tràng góc gan
+      // 1. VẼ GAN (LIVER) NỔI KHỐI BÊN PHẢI THƯỢNG VỊ (Lớp nền tạo chiều sâu)
+      const livTop = P(0.30, -0.02), livR = P(0.36, -0.32), livBot = P(0.52, -0.28), livMid = P(0.42, 0.06);
+      const gradLiv = ctx.createLinearGradient(livR.x, livTop.y, livMid.x, livBot.y);
+      gradLiv.addColorStop(0, "rgba(153, 27, 27, 0.78)");
+      gradLiv.addColorStop(1, "rgba(220, 38, 38, 0.45)");
+      ctx.fillStyle = gradLiv; ctx.strokeStyle = "rgba(252, 165, 165, 0.6)"; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(livTop.x, livTop.y);
+      ctx.quadraticCurveTo(P(0.28, -0.26).x, P(0.28, -0.26).y, livR.x, livR.y);
+      ctx.quadraticCurveTo(P(0.46, -0.34).x, P(0.46, -0.34).y, livBot.x, livBot.y);
+      ctx.quadraticCurveTo(P(0.46, -0.10).x, P(0.46, -0.10).y, livMid.x, livMid.y);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
 
-      // 1. Vẽ Đại tràng ngang (nằm phía dưới dạ dày)
-      ctx.strokeStyle = focus === "colon" ? "#ef4444" : "rgba(168, 85, 247, 0.65)";
-      ctx.lineWidth = sw * 0.085; ctx.lineCap = "round";
-      ctx.beginPath(); ctx.moveTo(colR.x, colR.y);
-      ctx.quadraticCurveTo(P(0.74, 0.0).x, P(0.74, 0.0).y, colL.x, colL.y); ctx.stroke();
+      // 2. VẼ KHUNG ĐẠI TRÀNG (LÊN - NGANG - XUỐNG) CÓ NGẤN PHÌNH 3D
+      const colPts = [
+        P(0.92, -0.24), P(0.78, -0.26), P(0.65, -0.24), // Đại tràng lên
+        P(0.69, -0.08), P(0.71, 0.08), P(0.66, 0.24),   // Đại tràng ngang
+        P(0.80, 0.26), P(0.94, 0.22)                    // Đại tràng xuống
+      ];
+      ctx.lineCap = "round"; ctx.lineJoin = "round";
+      // Lớp bóng ngoài đại tràng
+      ctx.strokeStyle = focus === "colon" ? "rgba(239, 68, 68, 0.85)" : "rgba(126, 34, 206, 0.75)";
+      ctx.lineWidth = sw * 0.095;
+      ctx.beginPath(); ctx.moveTo(colPts.at(0).x, colPts.at(0).y);
+      for (let i = 1; i < colPts.length; i++) ctx.lineTo(colPts.at(i).x, colPts.at(i).y);
+      ctx.stroke();
+      // Lớp ánh sáng nổi khối giữa lòng đại tràng
+      ctx.strokeStyle = focus === "colon" ? "rgba(254, 202, 202, 0.7)" : "rgba(216, 180, 254, 0.55)";
+      ctx.lineWidth = sw * 0.032;
+      ctx.stroke();
 
-      // 2. Vẽ Ống Thực quản
-      ctx.strokeStyle = focus === "gerd" ? "#ef4444" : "rgba(251, 146, 60, 0.85)";
-      ctx.lineWidth = sw * 0.045;
+      // 3. VẼ ỐNG THỰC QUẢN NỔI KHỐI
+      const esoTop = P(0.02, 0.00), cardia = P(0.33, 0.04);
+      ctx.strokeStyle = focus === "gerd" ? "#ef4444" : "#ea580c";
+      ctx.lineWidth = sw * 0.052;
       ctx.beginPath(); ctx.moveTo(esoTop.x, esoTop.y); ctx.lineTo(cardia.x, cardia.y); ctx.stroke();
+      ctx.strokeStyle = "#fed7aa"; ctx.lineWidth = sw * 0.016; ctx.stroke();
 
-      // 3. Vẽ Hình khối Dạ dày (hình chữ J giải phẫu)
-      ctx.fillStyle = "rgba(244, 63, 94, 0.32)";
-      ctx.strokeStyle = "#fb7185"; ctx.lineWidth = 2.5;
+      // 4. VẼ DẠ DÀY 3D (ĐỔ BÓNG GRADIENT + NẾP GẤP NIÊM MẠC + CO BÓP NHU ĐỘNG)
+      const fundus = P(0.26, 0.23 + wave);
+      const gCurve = P(0.55, 0.28 - wave);
+      const antrum = P(0.60, 0.06 + wave);
+      const pylorus = P(0.50, -0.05);
+      const lCurve = P(0.42, 0.03);
+
+      const gradStom = ctx.createRadialGradient(P(0.42, 0.14).x, P(0.42, 0.14).y, sw * 0.02, P(0.45, 0.15).x, P(0.45, 0.15).y, sw * 0.24);
+      gradStom.addColorStop(0, "rgba(251, 113, 133, 0.92)");
+      gradStom.addColorStop(0.65, "rgba(225, 29, 72, 0.78)");
+      gradStom.addColorStop(1, "rgba(136, 19, 55, 0.88)");
+
+      ctx.fillStyle = gradStom;
+      ctx.strokeStyle = "#fecdd3"; ctx.lineWidth = 2.2;
       ctx.beginPath();
       ctx.moveTo(cardia.x, cardia.y);
-      ctx.quadraticCurveTo(fundus.x, fundus.y, gCurve.x, gCurve.y);
-      ctx.quadraticCurveTo(P(0.64, 0.14).x, P(0.64, 0.14).y, antrum.x, antrum.y);
+      ctx.bezierCurveTo(P(0.24, 0.14).x, P(0.24, 0.14).y, fundus.x, fundus.y, P(0.40, 0.29 + wave).x, P(0.40, 0.29 + wave).y);
+      ctx.bezierCurveTo(gCurve.x, gCurve.y, P(0.65, 0.18).x, P(0.65, 0.18).y, antrum.x, antrum.y);
       ctx.lineTo(pylorus.x, pylorus.y);
       ctx.quadraticCurveTo(lCurve.x, lCurve.y, cardia.x, cardia.y);
       ctx.closePath(); ctx.fill(); ctx.stroke();
 
-      // 4. Vẽ Hành tá tràng hình chữ C
-      ctx.strokeStyle = focus === "duodenum" ? "#ef4444" : "#facc15";
-      ctx.lineWidth = sw * 0.05;
-      ctx.beginPath(); ctx.moveTo(pylorus.x, pylorus.y);
-      ctx.quadraticCurveTo(duod.x, duod.y, P(0.63, -0.10).x, P(0.63, -0.10).y); ctx.stroke();
+      // Vẽ các nếp gấp niêm mạc dạ dày (Gastric Rugae) bên trong
+      ctx.strokeStyle = "rgba(255, 228, 230, 0.45)"; ctx.lineWidth = 1.5;
+      [0.08, 0.13, 0.18].forEach(off => {
+        ctx.beginPath();
+        ctx.moveTo(P(0.35, off).x, P(0.35, off).y);
+        ctx.quadraticCurveTo(P(0.46, off + 0.04).x, P(0.46, off + 0.04).y, P(0.54, off - 0.02).x, P(0.54, off - 0.02).y);
+        ctx.stroke();
+      });
 
-      // 5. Đánh dấu vùng tổn thương đang chọn (Nhấp nháy đỏ)
-      const pulse = 8 + Math.sin(Date.now() / 150) * 3;
+      // 5. VẼ HÀNH TÁ TRÀNG HÌNH CHỮ C
+      const duod = P(0.51, -0.14);
+      ctx.strokeStyle = focus === "duodenum" ? "#ef4444" : "#eab308";
+      ctx.lineWidth = sw * 0.055;
+      ctx.beginPath(); ctx.moveTo(pylorus.x, pylorus.y);
+      ctx.quadraticCurveTo(duod.x, duod.y, P(0.63, -0.11).x, P(0.63, -0.11).y); ctx.stroke();
+      ctx.strokeStyle = "#fef08a"; ctx.lineWidth = sw * 0.018; ctx.stroke();
+
+      // 6. HIỆU ỨNG SÓNG RADAR CẢNH BÁO TẠI VÙNG BỆNH LÝ ĐANG CHỌN
       const targets = {
         gerd: [cardia, "Trào ngược Tâm vị"],
-        body: [P(0.44, 0.14), "Thân vị Dạ dày"],
+        body: [P(0.43, 0.15), "Thân vị Dạ dày"],
         antrum: [antrum, "Hang vị (Hay loét/HP)"],
         duodenum: [duod, "Hành tá tràng"],
-        colon: [P(0.72, 0.0), "Đại tràng ngang"]
+        colon: [P(0.70, 0.0), "Đại tràng ngang"]
       };
 
       if (focus !== "all" && targets[focus]) {
         const pt = targets[focus].at(0), lb = targets[focus].at(1);
-        ctx.beginPath(); ctx.arc(pt.x, pt.y, pulse, 0, 6.28);
-        ctx.fillStyle = "rgba(239, 68, 68, 0.85)"; ctx.fill();
+        const rPulse = 8 + (Date.now() % 1000) / 55;
+        ctx.beginPath(); ctx.arc(pt.x, pt.y, rPulse, 0, 6.28);
+        ctx.strokeStyle = "rgba(254, 202, 202, " + (1 - (Date.now() % 1000) / 1000) + ")";
+        ctx.lineWidth = 3; ctx.stroke();
+
+        ctx.beginPath(); ctx.arc(pt.x, pt.y, 8, 0, 6.28);
+        ctx.fillStyle = "#ef4444"; ctx.fill();
         ctx.strokeStyle = "#fff"; ctx.lineWidth = 2; ctx.stroke();
-        ctx.fillStyle = "#fef08a"; ctx.font = "bold 12px Arial";
-        ctx.fillText(lb, pt.x + 12, pt.y + 4);
+
+        ctx.fillStyle = "rgba(15, 23, 42, 0.85)";
+        ctx.fillRect(pt.x + 12, pt.y - 11, lb.length * 7.2 + 10, 20);
+        ctx.fillStyle = "#fef08a"; ctx.font = "bold 11.5px Arial";
+        ctx.fillText(lb, pt.x + 17, pt.y + 3);
       } else {
         ctx.fillStyle = "#fff"; ctx.font = "bold 11px Arial";
-        ctx.fillText("Thực quản", esoTop.x + 10, esoTop.y + 15);
+        ctx.fillText("Gan", livR.x + 10, livR.y + 10);
         ctx.fillText("Dạ dày", gCurve.x + 8, gCurve.y);
-        ctx.fillText("Tá tràng", duod.x - 45, duod.y - 8);
+        ctx.fillText("Đại tràng", P(0.70, 0.0).x - 22, P(0.70, 0.0).y + 4);
       }
     }
 
@@ -151,7 +189,7 @@
       v.classList.toggle("mir", facing === "user");
 
       if (!pAI) {
-        bdg.textContent = "Đang nạp AI Giải phẫu...";
+        bdg.textContent = "Đang nạp AI Giải phẫu 3D...";
         const mod = await import(CDN + "/vision_bundle.mjs");
         const vis = await mod.FilesetResolver.forVisionTasks(CDN + "/wasm");
         pAI = await mod.PoseLandmarker.createFromOptions(vis, {
@@ -168,7 +206,7 @@
           const w = c.width, h = c.height;
           const r = pAI.detectForVideo(v, performance.now());
           if (r.landmarks && r.landmarks.length > 0) {
-            bdg.textContent = "✅ Đã định vị ổ bụng";
+            bdg.textContent = "✅ Đã đồng bộ Giải phẫu 3D";
             const lm = r.landmarks.at(0);
             const sl = g(lm, 11, w, h), sr = g(lm, 12, w, h), hl = g(lm, 23, w, h), hr = g(lm, 24, w, h);
             const top = { x: (sl.x + sr.x) / 2, y: (sl.y + sr.y) / 2 };
@@ -176,7 +214,7 @@
             const sv = { x: sr.x - sl.x, y: sr.y - sl.y };
             const sw = Math.hypot(sv.x, sv.y) || 1;
             const ux = { x: sv.x / sw, y: sv.y / sw };
-            drawDigestiveSystem(top, bot, ux, sw);
+            draw3DDigestive(top, bot, ux, sw);
           } else {
             bdg.textContent = "🫁 Hướng camera vào vùng ngực bụng";
           }
@@ -187,10 +225,5 @@
     };
 
     document.getElementById("bCam").onclick = () => {
-      facing = facing === "environment" ? "user" : "environment";
-      document.getElementById("bStart").click();
-    };
-  </script>
-</body>
-</html>
+
 
